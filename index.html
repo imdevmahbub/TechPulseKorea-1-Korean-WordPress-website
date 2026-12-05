@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내집장만 — The Schneider Team | techpulsekorea.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ivory:#F7F5EF; --navy:#12365B; --blue:#1769BA; --blue-d:#0F5496;
+  --charcoal:#202020; --white:#fff;
+  --line:rgba(18,54,91,.14); --muted:#5F6B7A; --muted2:#98A1AB;
+  --serif:'Noto Serif KR',serif; --sans:'Noto Sans KR',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html.lock{overflow:hidden}
+body{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--charcoal);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(23,105,186,.18)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:1px solid var(--blue);padding:13px 28px;border-radius:3px;font-weight:700;font-size:14.5px;transition:.25s;white-space:nowrap}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-2px);box-shadow:0 12px 24px rgba(23,105,186,.3)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:rgba(18,54,91,.35)}
+.btn-ghost:hover{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 12px 24px rgba(18,54,91,.25)}
+.btn-light{background:#fff;color:var(--navy);border-color:#fff}
+.btn-light:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-sm{padding:9px 16px;font-size:13px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--navy);transition:.25s}
+.icon-btn:hover{background:var(--navy);color:#fff}
+
+/* ============ TOPBAR ============ */
+.topbar{background:var(--navy);color:#C9D8E8;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.tb-left{letter-spacing:.04em}
+.tb-right{display:flex;align-items:center;gap:18px}
+.tb-right a{display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.tb-right a:hover{color:#fff}
+.tb-search{background:none;border:0;color:#C9D8E8;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;transition:.2s}
+.tb-search:hover{color:#fff;background:rgba(255,255,255,.12)}
+
+/* ============ HEADER ============ */
+.header{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.header.scrolled{box-shadow:0 10px 34px rgba(18,54,91,.1)}
+.header .wrap{display:flex;align-items:center;gap:26px;height:78px}
+.logo{flex:none}
+.logo-mark{background:var(--blue);color:#fff;width:122px;height:66px;display:flex;flex-direction:column;justify-content:center;padding:0 15px;border-radius:2px;line-height:1.18}
+.logo-mark span{font-size:12.5px;font-weight:700;letter-spacing:.1em}
+.logo-mark b{font-size:15px;font-weight:800;letter-spacing:.06em}
+.nav ul{display:flex;gap:21px}
+.nav-link{position:relative;display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:500;color:var(--charcoal);padding:10px 0;transition:color .2s}
+.nav-link:hover{color:var(--blue)}
+.nav-link::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-link.active{color:var(--blue)}
+.has-sub{position:relative}
+.sub{position:absolute;top:100%;left:-14px;min-width:196px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 44px rgba(18,54,91,.14);padding:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:80}
+.sub a{display:block;padding:9px 12px;font-size:13.5px;border-radius:4px;color:var(--charcoal)}
+.sub a:hover{background:var(--ivory);color:var(--blue)}
+.has-sub:hover .sub,.has-sub.open .sub{opacity:1;visibility:visible;transform:translateY(0)}
+.header-cta{margin-left:auto;display:flex;align-items:center;gap:18px}
+.phone-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--navy);transition:color .2s}
+.phone-link:hover{color:var(--blue)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--navy);transition:.3s}
+
+/* mobile nav */
+.scrim{position:fixed;inset:0;background:rgba(13,22,33,.55);opacity:0;pointer-events:none;transition:.3s;z-index:85}
+body.menu-open .scrim{opacity:1;pointer-events:auto}
+.mnav{position:fixed;top:0;right:-330px;width:310px;max-width:86vw;height:100dvh;background:#fff;z-index:90;transition:right .35s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;padding:20px;overflow-y:auto;box-shadow:-20px 0 60px rgba(13,22,33,.2)}
+body.menu-open .mnav{right:0}
+.mnav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mnav ul li{border-bottom:1px solid var(--line)}
+.mnav .m-link{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 4px;font-size:15.5px;font-weight:600;color:var(--charcoal);background:none;border:0;text-align:left}
+.mnav .m-link:hover{color:var(--blue)}
+.mnav .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:2px solid var(--blue);border-radius:0;display:none;padding:0 0 6px 12px;min-width:0}
+.mnav .has-sub.open .sub{display:block}
+.mnav .sub a{padding:9px 10px}
+.mnav-foot{margin-top:auto;padding-top:22px}
+.mnav-foot .btn{width:100%}
+.mnav-contact{margin-top:14px;font-size:13px;color:var(--muted);line-height:2}
+
+/* ============ HERO ============ */
+.hero{background:var(--ivory);padding:54px 0 84px;overflow:hidden;border-bottom:1px solid var(--line)}
+.masthead{text-align:center}
+.mast-row{display:flex;justify-content:space-between;max-width:720px;margin:0 auto;padding:9px 4px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mast-row b{color:var(--navy)}
+.mast-title{font-family:var(--serif);font-weight:900;font-size:clamp(58px,10vw,114px);line-height:1.04;letter-spacing:-.03em;color:var(--navy);margin:22px 0 16px}
+.mast-sub{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.stamp{background:var(--blue);color:#fff;padding:5px 12px;font-weight:700;letter-spacing:.14em;font-size:12px;border-radius:2px}
+.mast-rule{max-width:720px;height:5px;border-top:3px solid var(--navy);border-bottom:1px solid var(--navy);margin:26px auto 0}
+/* coverflow */
+.stage-wrap{position:relative;max-width:1120px;margin:46px auto 0}
+.stage{--cw:clamp(128px,20vw,228px);position:relative;height:clamp(280px,40vw,430px);perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cover{position:absolute;left:50%;top:50%;width:var(--cw);height:calc(var(--cw)*1.42);margin-left:calc(var(--cw)*-.5);margin-top:calc(var(--cw)*-.71);background:var(--c);border:0;border-radius:4px;padding:0;color:#fff;overflow:hidden;text-align:left;font-size:calc(var(--cw)*.058);box-shadow:0 18px 42px rgba(15,20,30,.3),0 4px 12px rgba(15,20,30,.2);transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .45s,box-shadow .4s;will-change:transform}
+.cover.is-active{box-shadow:0 34px 64px rgba(18,54,91,.38),0 8px 18px rgba(15,20,30,.25)}
+.cover.is-active::after{content:'';position:absolute;inset:6px;border:1px solid rgba(255,255,255,.75);border-radius:2px;pointer-events:none}
+.cover:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cv{position:absolute;inset:0;padding:1.1em;display:flex;flex-direction:column}
+.cv-top{font-size:.92em;font-weight:700;letter-spacing:.2em;opacity:.9;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:.7em}
+.cv-vol{font-family:var(--serif);font-weight:900;font-size:5.4em;line-height:1;margin:auto 0 .06em;text-shadow:0 4px 16px rgba(0,0,0,.28)}
+.cv-title{font-family:var(--serif);font-weight:700;font-size:2em}
+.cv-sub{font-size:.95em;opacity:.85;margin-top:.35em}
+.cv-band{margin-top:auto;border-top:1px solid rgba(255,255,255,.4);padding-top:.7em;display:flex;justify-content:space-between;gap:.5em;font-size:.82em;opacity:.92;letter-spacing:.04em}
+.stage-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--navy);display:grid;place-items:center;z-index:40;box-shadow:0 8px 20px rgba(18,54,91,.14);transition:.25s}
+.stage-arrow:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage-arrow.prev{left:8px}.stage-arrow.next{right:8px}
+.stage-meta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(18,54,91,.25);transition:.3s}
+.dot.on{width:26px;background:var(--blue)}
+.stage-count{font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.hero-cta{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.hero-hint{text-align:center;margin-top:16px;font-size:12.5px;color:var(--muted2)}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:46px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+.kicker::before{content:'';width:30px;height:2px;background:var(--blue)}
+.sec-title{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4vw,42px);letter-spacing:-.01em;color:var(--navy);margin-top:12px;line-height:1.2}
+.sec-desc{color:var(--muted);font-size:14.5px;max-width:400px;line-height:1.75}
+
+/* ============ COLUMNS (news) ============ */
+#columns{background:var(--white)}
+.cols-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.post{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.post:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(18,54,91,.13)}
+.post-img{aspect-ratio:16/10;overflow:hidden}
+.post-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.post:hover .post-img img{transform:scale(1.07)}
+.post-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{color:var(--blue);font-size:11.5px;font-weight:700;letter-spacing:.18em}
+.post h3{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.45;color:var(--charcoal)}
+.post-body>p{font-size:14px;color:var(--muted);line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-meta{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted2)}
+.post-meta .btn{margin-top:0}
+
+/* ============ CINEMATIC PANELS ============ */
+#panels{padding:0}
+.panels{display:grid;grid-template-columns:1fr 1fr}
+.panel{position:relative;height:470px;overflow:hidden;display:flex;align-items:flex-end}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}
+.panel:hover>img{transform:scale(1.06)}
+.panel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,.18) 0%,rgba(10,18,30,.55) 55%,rgba(10,18,30,.8) 100%)}
+.panel-content{position:relative;z-index:2;padding:48px;color:#fff;max-width:520px}
+.panel-content .kicker{color:#9CC3EA}
+.panel-content .kicker::before{background:#9CC3EA}
+.panel-content h3{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.4vw,40px);margin:10px 0 12px}
+.panel-content p{font-size:14.5px;line-height:1.8;opacity:.88;margin-bottom:22px}
+
+/* ============ TEAM ============ */
+#team{background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.team-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.team-copy p{color:var(--muted);font-size:15px;line-height:1.9;margin:20px 0 26px;max-width:480px}
+.team-link{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:700;font-size:14px;border-bottom:2px solid rgba(23,105,186,.3);padding-bottom:3px;transition:.2s}
+.team-link:hover{gap:12px;border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(44px,5vw,62px);color:var(--blue);line-height:1}
+.stat span{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+/* ============ PROPERTIES ============ */
+#properties{background:var(--white)}
+.props-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.prop{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.prop:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(18,54,91,.13)}
+.prop-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.prop-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.prop:hover .prop-img img{transform:scale(1.07)}
+.prop-tag{position:absolute;top:14px;left:14px;background:rgba(18,54,91,.88);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.1em;padding:5px 11px;border-radius:2px}
+.prop-body{padding:20px 22px 18px}
+.prop-price{font-family:var(--serif);font-weight:700;font-size:25px;color:var(--navy)}
+.prop-addr{margin-top:6px;font-weight:600;font-size:14.5px}
+.prop-city{font-size:13px;color:var(--muted);margin-top:2px}
+.prop-meta{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+
+/* ============ AGENTS ============ */
+#agents{background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:24px}
+.agent{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px 20px;text-align:center;transition:transform .3s,box-shadow .3s}
+.agent:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(18,54,91,.12)}
+.agent-ph{position:relative;aspect-ratio:1/1.08;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--navy),#2A5residual)}
+.agent-ph{background:linear-gradient(160deg,var(--navy),#2A5residual)}
+.agent-ph{background:linear-gradient(160deg,#12365B,#2A5A8C);display:grid;place-items:center}
+.agent-init{font-family:var(--serif);font-weight:700;font-size:46px;color:rgba(255,255,255,.45)}
+.agent-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.agent h3{font-family:var(--serif);font-size:18px;margin-top:15px;color:var(--charcoal)}
+.agent-role{font-size:12.5px;font-weight:600;color:var(--blue);margin-top:3px}
+.agent-links{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.agent-links a{width:35px;height:35px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);transition:.25s}
+.agent-links a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+
+/* ============ CONTACT ============ */
+#contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
+.contact-info{background:var(--navy);color:#fff;border-radius:10px;padding:42px 38px;display:flex;flex-direction:column}
+.contact-info .logo-mark{width:112px;height:60px;margin-bottom:26px}
+.contact-info h3{font-family:var(--serif);font-weight:900;font-size:27px;margin-bottom:8px}
+.contact-info>p{font-size:13.5px;color:#B9CBDE;line-height:1.8;margin-bottom:18px}
+.ci-row{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-top:1px solid rgba(255,255,255,.15);font-size:14px;line-height:1.7}
+.ci-row svg{flex:none;margin-top:3px;opacity:.85}
+.ci-row b{display:block;font-size:11.5px;letter-spacing:.18em;color:#8FB4DA;text-transform:uppercase;margin-bottom:2px}
+.contact-form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:38px 36px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;margin-bottom:7px;color:var(--charcoal)}
+.field label i{color:var(--blue);font-style:normal}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:4px;background:#FCFBF8;padding:12px 14px;font:inherit;font-size:14px;color:var(--charcoal);transition:border-color .2s,box-shadow .2s;outline:none}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,186,.14);background:#fff}
+.field .err{display:none;color:#C0392B;font-size:12px;margin-top:5px}
+.field.invalid input,.field.invalid textarea{border-color:#C0392B}
+.field.invalid .err{display:block}
+.consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.6}
+.consent input{width:17px;height:17px;margin-top:2px;accent-color:var(--blue);flex:none}
+#consentErr{display:none;grid-column:1/-1;color:#C0392B;font-size:12.5px;margin-top:-6px}
+.form-ok{display:none;grid-column:1/-1;background:#EAF4EC;border:1px solid #BBDCC3;color:#2E7D43;border-radius:6px;padding:13px 16px;font-size:13.5px}
+.form-foot{grid-column:1/-1;display:flex;justify-content:flex-end}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy);color:#B9CBDE;position:relative;overflow:hidden}
+.foot-top{display:grid;grid-template-columns:1.35fr .9fr 1.1fr 1.2fr;gap:46px;padding:76px 0 56px;position:relative;z-index:2}
+.foot h4{color:#fff;font-family:var(--serif);font-size:17px;font-weight:700;margin-bottom:20px;letter-spacing:.02em}
+.foot-cta{font-family:var(--serif);font-size:21px;font-weight:700;color:#fff;line-height:1.65;margin:22px 0 4px}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#fff;transition:.25s}
+.socials a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+.foot-links a{display:block;padding:6px 0;font-size:14px;transition:.2s}
+.foot-links a:hover{color:#fff;transform:translateX(4px)}
+.foot-contact li{display:flex;gap:11px;font-size:14px;padding:6px 0;line-height:1.7}
+.foot-contact svg{flex:none;margin-top:4px;opacity:.8}
+.foot-news p{font-size:13.5px;line-height:1.8;margin-bottom:16px}
+.news-form{display:flex;gap:8px}
+.news-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:3px;color:#fff;padding:12px 14px;font:inherit;font-size:13.5px;outline:none;transition:.2s}
+.news-form input::placeholder{color:#8AA5C2}
+.news-form input:focus{border-color:var(--blue);background:rgba(255,255,255,.12)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;position:relative;z-index:2}
+.foot-bottom nav{display:flex;gap:22px}
+.foot-bottom a:hover{color:#fff}
+.foot-mark{font-family:var(--serif);font-weight:900;font-size:clamp(58px,10.5vw,148px);line-height:.78;text-align:center;color:rgba(255,255,255,.05);white-space:nowrap;user-select:none;pointer-events:none;letter-spacing:.02em;position:relative;z-index:1;margin-top:8px}
+
+/* ============ MODALS ============ */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(13,22,33,.62);backdrop-filter:blur(5px);animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.sheet{position:relative;background:#fff;border-radius:12px;width:min(620px,100%);max-height:90dvh;overflow-y:auto;padding:32px;animation:pop .35s cubic-bezier(.2,.9,.3,1.15)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:6px}
+.sheet-head h3{font-family:var(--serif);font-size:23px;color:var(--navy)}
+.sheet-note{font-size:12.5px;color:var(--muted2);background:var(--ivory);border:1px dashed var(--line);border-radius:6px;padding:10px 13px;margin-top:12px;line-height:1.65}
+.sheet-list{margin-top:10px}
+.sheet-list li{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.sheet-list li>span:first-child{flex:1}
+.tag{flex:none;font-size:11px;font-weight:700;color:var(--blue);border:1px solid rgba(23,105,186,.45);padding:2px 9px;border-radius:20px}
+.sheet-list time{flex:none;font-size:12.5px;color:var(--muted2)}
+/* book modal */
+.book-wrap{position:relative;background:#fff;border-radius:12px;width:min(980px,100%);padding:20px 20px 16px;animation:pop .35s cubic-bezier(.2,.9,.3,1.15);max-height:94dvh;display:flex;flex-direction:column}
+.book-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+.book-head b{font-family:var(--serif);font-size:19px;color:var(--navy);display:block}
+.book-head small{font-size:12px;color:var(--muted2);letter-spacing:.12em;text-transform:uppercase}
+.book{position:relative;width:100%;height:clamp(300px,56dvh,560px);background:#E9E6DD;border-radius:6px;perspective:2200px;overflow:hidden}
+.book::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.16),transparent);pointer-events:none;z-index:500}
+.pg{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.35,.1,.25,1);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.pg.flipped{transform:rotateY(-179deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;border-radius:3px}
+.face.back{transform:rotateY(180deg)}
+.book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+#pgInd{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+/* spread pages */
+.sp{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;font-size:clamp(8px,1.35vw,13px)}
+.sp-cover{color:#fff;padding:2.2em}
+.spc-top{letter-spacing:.24em;font-weight:700;font-size:.95em;opacity:.9;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:.9em}
+.spc-mid{margin:auto 0}
+.spc-vol{font-family:var(--serif);font-weight:900;font-size:7.2em;line-height:.95}
+.spc-title{font-family:var(--serif);font-weight:700;font-size:2.7em;margin-top:.12em}
+.spc-sub{font-size:1em;opacity:.85;margin-top:.7em}
+.spc-band{display:flex;justify-content:space-between;gap:1em;border-top:1px solid rgba(255,255,255,.4);padding-top:.9em;font-size:.9em;letter-spacing:.06em}
+.sp-page{padding:1.8em 2em}
+.sp-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:.8em;margin-bottom:1.3em}
+.sp-brand{font-weight:800;letter-spacing:.2em;font-size:.85em;color:var(--navy)}
+.sp-vol{color:#fff;font-weight:700;font-size:.85em;padding:.3em .8em;border-radius:2px;letter-spacing:.08em}
+.sp-h{font-family:var(--serif);font-weight:900;font-size:1.9em;color:var(--charcoal);margin-bottom:1em}
+.sp-h em{font-style:normal;font-family:var(--sans);font-size:.48em;font-weight:700;color:var(--blue);letter-spacing:.22em;margin-left:.7em;vertical-align:.2em}
+.toc-row{display:flex;align-items:baseline;gap:1.1em;padding:.75em 0;border-bottom:1px dashed #DDD8CC;font-size:1.05em}
+.toc-row b{color:var(--blue);font-family:var(--serif)}
+.toc-row span{flex:1;color:var(--charcoal)}
+.toc-row i{font-style:normal;color:var(--muted2)}
+.sp-quote{margin-top:1.5em;font-family:var(--serif);font-size:1.3em;color:var(--navy);border-left:3px solid var(--blue);padding-left:1em;line-height:1.65}
+.sp-quote.sm{font-size:1em;margin:1.1em 0}
+.feat{display:grid;grid-template-columns:1.05fr .95fr;gap:1.8em;flex:1;min-height:0}
+.feat-img{border-radius:4px;overflow:hidden;min-height:0}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-txt h4{font-family:var(--serif);font-size:1.75em;line-height:1.4;margin:.9em 0 1em;color:var(--charcoal)}
+.sp-chip{display:inline-block;color:#fff;font-size:.8em;font-weight:700;padding:.35em .9em;border-radius:2px;letter-spacing:.12em}
+.tl{display:block;height:.55em;background:#E7E3D9;border-radius:2px;margin:.6em 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.5em;flex:1;min-height:0}
+.duo-card{border:1px solid #E3DED2;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:1em}
+.duo-card img{width:100%;height:9.5em;object-fit:cover;flex:none}
+.duo-card b{font-family:var(--serif);font-size:1.2em;padding:.9em 1em .3em;color:var(--charcoal)}
+.duo-card .tl{margin:.5em 1em}
+.check{display:flex;flex-direction:column;gap:1em;flex:1;min-height:0}
+.ck{display:flex;align-items:center;gap:1em;font-size:1.05em;color:var(--charcoal);border-bottom:1px dashed #E3DED2;padding-bottom:.85em}
+.ck .box{width:1.15em;height:1.15em;border:2px solid var(--blue);border-radius:2px;flex:none}
+.ck-img{margin-top:auto;width:100%;height:8.5em;object-fit:cover;border-radius:4px;flex:none}
+.sp-back{background:var(--navy);color:#fff;padding:2.2em}
+.spb-mid{margin:auto 0}
+.spb-mid b{font-family:var(--serif);font-size:3.2em;display:block}
+.spb-mid>span{display:block;opacity:.8;margin-top:.6em;letter-spacing:.18em;font-size:.9em}
+.spb-contact{margin-top:1.8em;font-size:.95em;line-height:2;opacity:.85}
+.spb-note{border-top:1px solid rgba(255,255,255,.3);padding-top:.9em;font-size:.8em;opacity:.7;letter-spacing:.16em}
+/* archive */
+.arch-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:8px 0 4px}
+.arch-item{display:flex;flex-direction:column;align-items:center;gap:9px}
+.mini-cover{position:relative;width:clamp(100px,17vw,148px);aspect-ratio:1/1.42;background:var(--c);border:0;border-radius:4px;padding:0;color:#fff;overflow:hidden;text-align:left;font-size:clamp(6px,1.4vw,8.6px);box-shadow:0 12px 26px rgba(15,20,30,.22);transition:transform .25s,box-shadow .25s}
+.mini-cover:hover{transform:translateY(-7px);box-shadow:0 22px 40px rgba(18,54,91,.3)}
+.mini-cover .cv{padding:1.1em}
+.arch-cap{font-size:12px;font-weight:600;color:var(--muted)}
+.arch-cap.now{color:var(--blue);font-weight:700}
+/* prop modal */
+.pp-hero{border-radius:8px;overflow:hidden;margin-bottom:18px}
+.pp-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pp-price{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--navy)}
+.pp-addr{font-weight:700;font-size:15px;margin-top:6px}
+.pp-city{font-size:13.5px;color:var(--muted)}
+.pp-rows{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pp-rows span{font-size:12.5px;background:var(--ivory);border:1px solid var(--line);border-radius:20px;padding:6px 13px;color:var(--navy);font-weight:600}
+.pp-desc{font-size:14px;color:var(--muted);line-height:1.8}
+.pp-foot{display:flex;justify-content:flex-end;margin-top:22px}
+
+/* ============ SEARCH OVERLAY ============ */
+.search-ov{position:fixed;inset:0;z-index:130;background:rgba(247,245,239,.97);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.3s;overflow-y:auto;padding:13vh 22px 60px}
+.search-ov.open{opacity:1;pointer-events:auto}
+.search-box{width:min(680px,100%);margin:0 auto}
+.search-row{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--navy);padding-bottom:16px;color:var(--navy)}
+.search-row input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:var(--serif);font-size:clamp(21px,4vw,30px);color:var(--charcoal)}
+.search-row input::placeholder{color:#BDB5A6}
+.s-res{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 6px;font-size:15px;color:var(--charcoal);transition:.2s}
+.s-res:hover{background:#fff;padding-left:12px}
+.s-res em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--blue);background:rgba(23,105,186,.09);padding:4px 11px;border-radius:20px;flex:none}
+.s-res span{flex:1}
+.s-empty{padding:34px 6px;text-align:center;color:var(--muted2)}
+
+/* ============ UTILITIES ============ */
+#toaster{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--charcoal);color:#fff;padding:12px 24px;border-radius:30px;font-size:13.5px;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;transform:translateY(12px);transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:none}
+#toTop{position:fixed;right:22px;bottom:22px;width:47px;height:47px;border-radius:50%;background:var(--navy);color:#fff;border:0;display:grid;place-items:center;z-index:80;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 12px 26px rgba(18,54,91,.35)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--blue)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1200px){
+  .nav,.phone-link{display:none}
+  .hamburger{display:flex}
+  .header-cta{margin-left:auto}
+}
+@media (max-width:1000px){
+  .team-grid{grid-template-columns:1fr;gap:44px}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr;gap:38px}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .panels{grid-template-columns:1fr}
+  .panel{height:350px}
+  .panel-content{padding:32px 26px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
+  .f-grid{grid-template-columns:1fr}
+  .contact-form{padding:28px 22px}
+  .contact-info{padding:32px 26px}
+  .tb-left{display:none}
+  .topbar .wrap{justify-content:flex-end}
+  .stage-arrow{width:38px;height:38px}
+  .stage-arrow.prev{left:2px}.stage-arrow.next{right:2px}
+  .book-nav{flex-wrap:wrap;justify-content:center}
+  .foot-top{grid-template-columns:1fr;padding:58px 0 44px}
+  .hero{padding:40px 0 64px}
+  .mast-rule{margin-top:20px}
+}
+@media (max-width:480px){
+  .hero-cta{flex-direction:column;align-items:stretch;padding:0 12px}
+  .hero-cta .btn{width:100%}
+  .agents-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .agent{padding:11px 11px 15px}
+  .agent-ph .agent-init{font-size:34px}
+  .stats{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOPBAR ================= -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-left">Realty One Group Capital 소속 — The Schneider Team</span>
+    <div class="tb-right">
+      <a href="mailto:k@dwellwashington.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        k@dwellwashington.com
+      </a>
+      <a href="tel:703-928-5990">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        703-928-5990
+      </a>
+      <button class="tb-search" id="searchBtn" aria-label="검색 열기">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#hero" aria-label="The Schneider Team 홈">
+      <div class="logo-mark"><span>THE</span><b>SCHNEIDER</b><span>TEAM</span></div>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a class="nav-link" href="#hero">홈</a></li>
+        <li><a class="nav-link" href="#columns">부동산 세미나</a></li>
+        <li><a class="nav-link" href="#columns">부동산 생생 정보</a></li>
+        <li><a class="nav-link" href="#columns">내집관리</a></li>
+        <li class="has-sub">
+          <a class="nav-link" href="#panels">주거용 부동산
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <div class="sub">
+            <a href="#panels">집을 사실 때</a>
+            <a href="#panels">집을 파실 때</a>
+            <a href="#contact">주거용 상담 문의</a>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a class="nav-link" href="#properties">상업용 부동산
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <div class="sub">
+            <a href="#properties">전체 매물 보기</a>
+            <a href="#properties">매매 · 임대</a>
+            <a href="#contact">상업용 상담 문의</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#agents">에이전트 소개</a></li>
+        <li><a class="nav-link" href="#contact">상담 문의</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a class="phone-link" href="tel:703-928-5990">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        703-928-5990
+      </a>
+      <a class="btn btn-sm" href="#contact">상담 문의</a>
+      <button class="hamburger" id="hamburger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile nav -->
+<div class="scrim" id="scrim"></div>
+<aside class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <div class="mnav-head">
+    <div class="logo-mark" style="width:104px;height:56px"><span>THE</span><b>SCHNEIDER</b><span>TEAM</span></div>
+    <button class="icon-btn" id="mnavClose" aria-label="메뉴 닫기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <ul>
+    <li><a class="m-link" href="#hero">홈</a></li>
+    <li><a class="m-link" href="#columns">부동산 세미나</a></li>
+    <li><a class="m-link" href="#columns">부동산 생생 정보</a></li>
+    <li><a class="m-link" href="#columns">내집관리</a></li>
+    <li class="has-sub"><button class="m-link">주거용 부동산
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="sub"><a href="#panels">집을 사실 때</a><a href="#panels">집을 파실 때</a><a href="#contact">주거용 상담 문의</a></div></li>
+    <li class="has-sub"><button class="m-link">상업용 부동산
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="sub"><a href="#properties">전체 매물 보기</a><a href="#contact">상업용 상담 문의</a></div></li>
+    <li><a class="m-link" href="#agents">에이전트 소개</a></li>
+    <li><a class="m-link" href="#contact">상담 문의</a></li>
+  </ul>
+  <div class="mnav-foot">
+    <a class="btn" href="#contact">상담 문의</a>
+    <div class="mnav-foot-contact mnav-contact">
+      703-928-5990 · 703-241-1500<br>k@dwellwashington.com
+    </div>
+  </div>
+</aside>
+
+<!-- ================= HERO / MASTHEAD + COVERFLOW ================= -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="masthead reveal in">
+      <div class="mast-row"><span id="today">2025년 6월 12일 (목)</span><span>제 <b id="mastVol">93</b>호 · 월간</span></div>
+      <h1 class="mast-title">내집장만</h1>
+      <div class="mast-sub"><span class="stamp" id="stampVol">VOL.93</span><span>The Schneider Team Official Newsletter</span></div>
+      <div class="mast-rule"></div>
+    </div>
+
+    <div class="stage-wrap reveal">
+      <button class="stage-arrow prev" id="covPrev" aria-label="이전 표지">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="stage" id="stage" aria-label="내집장만 표지 슬라이드"></div>
+      <button class="stage-arrow next" id="covNext" aria-label="다음 표지">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="stage-meta">
+      <div class="dots" id="covDots"></div>
+      <div class="stage-count" id="covCount"></div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn" id="btnCurrent">이번 호 보기</button>
+      <button class="btn btn-ghost" id="btnArchive">지난 호 보기</button>
+    </div>
+    <p class="hero-hint">표지를 클릭하거나 ← → 키로 이슈를 넘겨보세요 · 중앙 표지를 클릭하면 PDF 플립북이 열립니다</p>
+  </div>
+</section>
+
+<!-- ================= NEWS COLUMNS ================= -->
+<section id="columns">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">News &amp; Column</span>
+        <h2 class="sec-title">소식과 칼럼</h2>
+      </div>
+      <p class="sec-desc">세미나 소식, 시장 생생 정보, 내집 관리 팁까지 — The Schneider Team이 전하는 Minimal &amp; Useful 정보를 만나보세요.</p>
+    </div>
+    <div class="cols-grid">
+      <article class="post reveal">
+        <div class="post-img"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=75" alt="부동산 세미나 현장" loading="lazy"></div>
+        <div class="post-body">
+          <span class="chip">부동산 세미나</span>
+          <h3>2025 하반기 부동산 세미나 안내</h3>
+          <p>수도권 아파트·상가 투자 전략과 세금 이슈를 주제로 하반기 세미나 일정을 안내합니다.</p>
+          <div class="post-meta"><span>2025.06.05 · 세미나</span><button class="btn btn-ghost btn-sm js-news" data-news="seminar">전체 보기</button></div>
+        </div>
+      </article>
+      <article class="post reveal" style="--d:.1s">
+        <div class="post-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75" alt="주거용 부동산 아키텍처" loading="lazy"></div>
+        <div class="post-body">
+          <span class="chip">부동산 생생 정보</span>
+          <h3>주택 시장 동향 브리핑</h3>
+          <p>최근 거래 동향과 금리 흐름을 바탕으로 실전 매매·임대 가이드를 전해드립니다.</p>
+          <div class="post-meta"><span>2025.06.02 · 시장</span><button class="btn btn-ghost btn-sm js-news" data-news="info">전체 보기</button></div>
+        </div>
+      </article>
+      <article class="post reveal" style="--d:.2s">
+        <div class="post-img"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=75" alt="내집 관리 수리" loading="lazy"></div>
+        <div class="post-body">
+          <span class="chip">내집관리</span>
+          <h3>여름철 내집 점검 체크리스트</h3>
+          <p>장마철 대비 누수 점검부터 에어컨 관리까지, 우리 집을 오래 지키는 관리법을 정리했습니다.</p>
+          <div class="post-meta"><span>2025.05.28 · 관리</span><button class="btn btn-ghost btn-sm js-news" data-news="manage">전체 보기</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CINEMATIC PANELS ================= -->
+<section id="panels">
+  <div class="panels">
+    <div class="panel reveal">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=75" alt="밝은 주거용 인테리어" loading="lazy">
+      <div class="panel-content">
+        <span class="kicker">For Buyers</span>
+        <h3>집을 사실 때</h3>
+        <p>맞춤 매물 찾기부터 계약까지, 전문 에이전트가 처음부터 끝까지 함께합니다.</p>
+        <a class="btn btn-light js-subject" data-subject="주거용 매매 문의" href="#contact">매수 상담하기</a>
+      </div>
+    </div>
+    <div class="panel reveal" style="--d:.12s">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=75" alt="고급 주택 외관" loading="lazy">
+      <div class="panel-content">
+        <span class="kicker">For Sellers</span>
+        <h3>집을 파실 때</h3>
+        <p>정확한 시세 분석과 efektif 마케팅으로, 제값에 파는 일을 도와드립니다.</p>
+        <a class="btn btn-light js-subject" data-subject="주거용 매도 문의" href="#contact">매도 상담하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM INTRO ================= -->
+<section id="team">
+  <div class="wrap">
+    <div class="team-grid">
+      <div class="team-copy reveal">
+        <span class="kicker">About The Team</span>
+        <h2 class="sec-title">The Schneider Team</h2>
+        <p>버지니아주 맥린(McLean)에 위치한 Realty One Group Capital 소속 부동산 전문팀입니다. 주거용·상업용 매매와 임대, 내집 관리까지 원스톱으로 도와드리며, 매월 뉴스레터 ‘내집장만’을 발간하고 있습니다.</p>
+        <a class="team-link" href="#agents">에이전트 소개 보기
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="stats reveal" style="--d:.15s">
+        <div class="stat"><b data-n="12">0</b><span>년 업계 누적 경력</span></div>
+        <div class="stat"><b data-n="11">0</b><span>명의 전문 에이전트</span></div>
+        <div class="stat"><b data-n="96">0</b><span>호 ‘내집장만’ 발간</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMERCIAL PROPERTIES ================= -->
+<section id="properties">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Commercial Properties</span>
+        <h2 class="sec-title">상업용 부동산</h2>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnAllProps">전체 매물 보기</button>
+    </div>
+    <div class="props-grid" id="propsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= AGENTS ================= -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Our Agents</span>
+        <h2 class="sec-title">에이전트 소개</h2>
+      </div>
+      <p class="sec-desc">주거용·상업용 각 분야의 전문 에이전트를 소개합니다. 전화 또는 이메일로 편하게 연락주세요.</p>
+    </div>
+    <div class="agents-grid" id="agentsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">Contact</span>
+        <h2 class="sec-title">상담 문의</h2>
+      </div>
+      <p class="sec-desc">매매·임대·세미나·내집 관리까지, 무엇이든 편하게 남겨주세요. 빠르게 연락드리겠습니다.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="logo-mark"><span>THE</span><b>SCHNEIDER</b><span>TEAM</span></div>
+        <h3>상담 문의</h3>
+        <p>방문 상담은 예약제로 운영됩니다. 아래連絡先 또는 폼으로 문의해 주세요.</p>
+        <div class="ci-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Office</b>Realty One Group Capital<br>7925 Jones Branch Dr #4275<br>McLean, VA 22102</div>
+        </div>
+        <div class="ci-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <div><b>Phone</b>703-928-5990 (Direct)<br>703-241-1500 (HQ)</div>
+        </div>
+        <div class="ci-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <div><b>Email</b>k@dwellwashington.com</div>
+        </div>
+        <div class="ci-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><b>Hours</b>월–토 9:00 – 18:00</div>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="consultForm" novalidate style="--d:.12s">
+        <div class="f-grid">
+          <div class="field">
+            <label for="f-name">이름 <i>*</i></label>
+            <input id="f-name" name="name" type="text" placeholder="홍길동">
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">이메일 <i>*</i></label>
+            <input id="f-email" name="email" type="email" placeholder="example@email.com">
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-phone">전화번호 <i>*</i></label>
+            <input id="f-phone" name="phone" type="tel" placeholder="703-000-0000">
+            <span class="err"></span>
+          </div>
+          <div class="field">
+            <label for="f-subject">제목</label>
+            <select id="f-subject" name="subject">
+              <option>주거용 매매 문의</option>
+              <option>주거용 매도 문의</option>
+              <option>상업용 매매 · 임대 문의</option>
+              <option>부동산 세미나 문의</option>
+              <option>내집 관리 문의</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-msg">문의 내용 <i>*</i></label>
+            <textarea id="f-msg" name="message" placeholder="궁금하신 내용을 자유롭게 남겨주세요."></textarea>
+            <span class="err"></span>
+          </div>
+          <label class="consent" for="f-consent">
+            <input type="checkbox" id="f-consent">
+            <span>개인정보 수집 및 이용에 동의합니다. (필수) 수집된 정보는 상담 목적 외로 사용되지 않습니다.</span>
+          </label>
+          <span id="consentErr">개인정보 수집 및 이용에 동의해 주세요.</span>
+          <div class="form-ok" id="formOk">문의가 정상적으로 접수되었습니다. 24시간 내에 담당 에이전트가 연락드리겠습니다.</div>
+          <div class="form-foot"><button type="submit" class="btn">문의 보내기</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo-mark" style="width:122px;height:66px"><span>THE</span><b>SCHNEIDER</b><span>TEAM</span></div>
+        <p class="foot-cta">고객이 만족할 때까지,<br>최선을 다하겠습니다.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook" data-social="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram" data-social="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="YouTube" data-social="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 6.4a3 3 0 0 0-2.1-2.1C18.9 3.8 12 3.8 12 3.8s-6.9 0-8.4.5A3 3 0 0 0 1.5 6.4 31 31 0 0 0 1 12a31 31 0 0 0 .5 5.6 3 3 0 0 0 2.1 2.1c1.5.5 8.4.5 8.4.5s6.9 0 8.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23 12a31 31 0 0 0-.5-5.6zM9.8 15.1V8.9L15.6 12z"/></svg></a>
+          <a href="#" aria-label="네이버 블로그" data-social="네이버 블로그"><svg width="16" height="16" viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Arial">N</text></svg></a>
+        </div>
+      </div>
+      <div class="foot foot-links">
+        <h4>유용한 링크</h4>
+        <a href="#hero">홈</a>
+        <a href="#columns">부동산 세미나</a>
+        <a href="#columns">부동산 생생 정보</a>
+        <a href="#columns">내집관리</a>
+        <a href="#panels">주거용 부동산</a>
+        <a href="#properties">상업용 부동산</a>
+        <a href="#agents">에이전트 소개</a>
+        <a href="#contact">상담 문의</a>
+      </div>
+      <div class="foot">
+        <h4>연락처</h4>
+        <ul class="foot-contact">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Realty One Group Capital<br>7925 Jones Branch Dr #4275<br>McLean, VA 22102</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span>703-928-5990 (Direct)<br>703-241-1500 (HQ)</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>k@dwellwashington.com</span></li>
+        </ul>
+      </div>
+      <div class="foot foot-news">
+        <h4>뉴스레터 구독</h4>
+        <p>매월 ‘내집장만’의 새로운 이슈와 부동산 소식을 가장 먼저 받아보세요.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="이메일 주소" aria-label="이메일 주소">
+          <button class="btn btn-sm" type="submit">구독</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Schneider Team · Realty One Group Capital. All Rights Reserved. Developed by Md. Mahbubur Rahman.</span>
+      <nav>
+        <a href="#" data-demo="개인정보 처리방침">개인정보 처리방침</a>
+        <a href="#" data-demo="사이트맵">사이트맵</a>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true">THE SCHNEIDER TEAM</div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<!-- flipbook -->
+<div class="modal" id="modal-book" role="dialog" aria-label="PDF 플립북 미리보기">
+  <div class="modal-backdrop" data-close></div>
+  <div class="book-wrap">
+    <div class="book-head">
+      <div><b id="bookTitle">내집장만 VOL.93</b><small>PDF 플립북 미리보기 · 페이지 클릭 시 넘김</small></div>
+      <button class="icon-btn" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="book" id="book"></div>
+    <div class="book-nav">
+      <button class="btn btn-ghost btn-sm" id="pgPrev">‹ 이전</button>
+      <span id="pgInd">1 / 6</span>
+      <button class="btn btn-sm" id="pgNext">다음 ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- archive -->
+<div class="modal" id="modal-archive" role="dialog" aria-label="지난 호 아카이브">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>지난 호 아카이브</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="sheet-note">표지를 선택하면 해당 호의 플립북 미리보기가 열립니다.</p>
+    <div class="arch-grid" id="archGrid"></div>
+  </div>
+</div>
+
+<!-- news list -->
+<div class="modal" id="modal-news" role="dialog" aria-label="칼럼 목록">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="newsTitle">부동산 세미나</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="sheet-note">※ 아래는 예시(placeholder) 목록입니다. 실제 기사는 워드프레스 관리자 페이지에서 등록하세요.</p>
+    <ul class="sheet-list" id="newsList"></ul>
+  </div>
+</div>
+
+<!-- property detail -->
+<div class="modal" id="modal-prop" role="dialog" aria-label="매물 상세">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet" style="width:min(680px,100%)">
+    <div class="sheet-head">
+      <h3>상업용 부동산 매물</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="pp-hero"><img id="ppImg" src="" alt="매물 사진"></div>
+    <div class="pp-price" id="ppPrice"></div>
+    <div class="pp-addr" id="ppAddr"></div>
+    <div class="pp-city" id="ppCity"></div>
+    <div class="pp-rows"><span id="ppTag"></span><span id="ppType"></span><span id="ppSize"></span></div>
+    <p class="pp-desc" id="ppDesc"></p>
+    <div class="pp-foot"><button class="btn" id="ppCta">이 매물 문의하기</button></div>
+  </div>
+</div>
+
+<!-- all properties -->
+<div class="modal" id="modal-props" role="dialog" aria-label="전체 매물 목록">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>전체 상업용 매물</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="sheet-note">※ 일부는 예시(placeholder) 매물입니다. 실제 매물 목록은 워드프레스에서 관리하세요.</p>
+    <ul class="sheet-list" id="propsAllList"></ul>
+  </div>
+</div>
+
+<!-- search overlay -->
+<div class="search-ov" id="searchOv">
+  <div class="search-box">
+    <div class="search-row">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="검색어를 입력하세요" autocomplete="off">
+      <button class="icon-btn" id="searchClose" aria-label="검색 닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="searchRes" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div id="toaster"></div>
+<button id="toTop" aria-label="맨 위로">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+/* ================= HELPERS ================= */
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  $('#toaster').appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),350); }, 2600);
+}
+function anyModal(){ return $$('.modal.open').length > 0; }
+function syncLock(){
+  document.documentElement.classList.toggle('lock',
+    anyModal() || document.body.classList.contains('menu-open') || $('#searchOv').classList.contains('open'));
+}
+function openModal(sel){ $(sel).classList.add('open'); syncLock(); }
+function closeModal(m){ m.classList.remove('open'); syncLock(); }
+$$('.modal').forEach(m=>{
+  m.addEventListener('click', e=>{
+    if(e.target.classList.contains('modal-backdrop') || e.target.closest('[data-close]')) closeModal(m);
+  });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ $$('.modal.open').forEach(closeModal); closeSearch(); closeMenu(); }
+});
+
+/* ================= DATE ================= */
+const now = new Date(), days = ['일','월','화','수','목','금','토'];
+$('#today').textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+
+/* ================= COVERFLOW ================= */
+const issues = [
+  {vol:89, m:'2024.09', c:'#0F7B6C'},
+  {vol:90, m:'2024.12', c:'#E67E22'},
+  {vol:91, m:'2025.01', c:'#C0392B'},
+  {vol:92, m:'2025.03', c:'#1E8449'},
+  {vol:93, m:'2025.06', c:'#1769BA'},
+  {vol:94, m:'2025.09', c:'#D35400'},
+  {vol:95, m:'2025.12', c:'#148F77'}
+];
+let cur = 4, hovering = false, heroVisible = true, lastAct = 0, suppressClick = false;
+const stage = $('#stage');
+
+issues.forEach((iss,i)=>{
+  const b = document.createElement('button');
+  b.className = 'cover'; b.style.setProperty('--c', iss.c);
+  b.setAttribute('aria-label', `내집장만 ${iss.vol}호 표지`);
+  b.innerHTML = `<div class="cv">
+      <div class="cv-top">THE SCHNEIDER TEAM</div>
+      <div class="cv-vol">${iss.vol}</div>
+      <div class="cv-title">내집장만</div>
+      <div class="cv-sub">${iss.m} · 월간 뉴스레터</div>
+      <div class="cv-band"><span>세미나</span><span>생생정보</span><span>내집관리</span></div>
+    </div>`;
+  b.addEventListener('click', ()=>{ if(suppressClick){ suppressClick=false; return; } (i===cur) ? openBook(i) : go(i); });
+  stage.appendChild(b);
+});
+const covers = $$('.cover');
+
+const dots = $('#covDots');
+issues.forEach((_,i)=>{
+  const d = document.createElement('button');
+  d.className = 'dot'; d.setAttribute('aria-label', `${i+1}번째 이슈`);
+  d.addEventListener('click', ()=>go(i));
+  dots.appendChild(d);
+});
+const dotEls = $$('.dot');
+
+function update(){
+  const w = stage.clientWidth || 800;
+  const gap = Math.min(210, w*0.235);
+  covers.forEach((el,i)=>{
+    const o = i-cur, a = Math.abs(o);
+    el.style.transform = `translateX(${o*gap}px) translateZ(${-a*110}px) rotateY(${o*-30}deg) scale(${1-Math.min(a,4)*0.08})`;
+    el.style.zIndex = 30 - a;
+    el.style.opacity = a>3 ? 0 : 1;
+    el.style.pointerEvents = a>3 ? 'none' : 'auto';
+    el.classList.toggle('is-active', o===0);
+  });
+  dotEls.forEach((d,i)=>d.classList.toggle('on', i===cur));
+  $('#covCount').textContent = `VOL.${issues[cur].vol} · ${issues[cur].m} — ${cur+1} / ${issues.length}`;
+  $('#mastVol').textContent = issues[cur].vol;
+  $('#stampVol').textContent = `VOL.${issues[cur].vol}`;
+  $('#bookTitle').textContent = `내집장만 VOL.${issues[cur].vol}`;
+}
+function go(i){ cur = (i+issues.length)%issues.length; lastAct = Date.now(); update(); }
+$('#covPrev').addEventListener('click', ()=>go(cur-1));
+$('#covNext').addEventListener('click', ()=>go(cur+1));
+stage.addEventListener('pointerenter', ()=>hovering=true);
+stage.addEventListener('pointerleave', ()=>hovering=false);
+let sx = null;
+stage.addEventListener('pointerdown', e=>{ sx = e.clientX; });
+stage.addEventListener('pointerup', e=>{
+  if(sx==null) return;
+  const dx = e.clientX - sx;
+  if(Math.abs(dx) > 40){ suppressClick = true; go(cur + (dx<0?1:-1)); }
+  sx = null;
+});
+document.addEventListener('keydown', e=>{
+  if(anyModal() || !heroVisible || $('#searchOv').classList.contains('open')) return;
+  if(e.key==='ArrowLeft')  go(cur-1);
+  if(e.key==='ArrowRight') go(cur+1);
+});
+new IntersectionObserver(en=>{ heroVisible = en[0].isIntersecting; }, {threshold:.2}).observe($('#hero'));
+setInterval(()=>{
+  if(heroVisible && !hovering && !anyModal() && !document.hidden && Date.now()-lastAct > 7000) go(cur+1);
+}, 4200);
+window.addEventListener('resize', update);
+update();
+
+/* ================= FLIPBOOK ================= */
+const book = $('#book');
+let page = 0, N = 0, spreads = [], anim = false;
+
+const tl = w => `<span class="tl" style="width:${w}%"></span>`;
+const lines = a => a.map(tl).join('');
+const IMG = {
+  i1:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=70',
+  i2:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70',
+  i3:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=70',
+  i4:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=70'
+};
+function buildSpreads(iss){
+  const head = `<div class="sp-head"><span class="sp-brand">THE SCHNEIDER TEAM</span><span class="sp-vol" style="background:${iss.c}">VOL.${iss.vol}</span></div>`;
+  return [
+    `<div class="sp sp-cover" style="background:${iss.c}">
+      <div class="spc-top">THE SCHNEIDER TEAM</div>
+      <div class="spc-mid"><div class="spc-vol">${iss.vol}</div><div class="spc-title">내집장만</div><div class="spc-sub">${iss.m} · 월간 뉴스레터 · 제 ${iss.vol}호</div></div>
+      <div class="spc-band"><span>부동산 세미나</span><span>부동산 생생 정보</span><span>내집관리</span></div>
+    </div>`,
+    `<div class="sp sp-page">${head}
+      <div class="sp-h">목차 <em>CONTENTS</em></div>
+      <div class="toc-row"><b>01</b><span>부동산 세미나 — 2025 하반기 투자 전략</span><i>04</i></div>
+      <div class="toc-row"><b>02</b><span>부동산 생생 정보 — 주택 시장 동향 브리핑</span><i>08</i></div>
+      <div class="toc-row"><b>03</b><span>내집관리 — 여름철 점검 체크리스트</span><i>12</i></div>
+      <div class="toc-row"><b>04</b><span>에이전트 칼럼 — 계약 전 확인 사항</span><i>16</i></div>
+      <div class="sp-quote">“집은 사는 곳이 아니라, 가꾸는 것입니다.”</div>
+    </div>`,
+    `<div class="sp sp-page">${head}
+      <div class="feat">
+        <div class="feat-img"><img src="${IMG.i1}" alt=""></div>
+        <div class="feat-txt">
+          <span class="sp-chip" style="background:${iss.c}">부동산 세미나</span>
+          <h4>2025 하반기 수도권 부동산 전망</h4>
+          ${lines([96,88,93,61])}
+          <div class="sp-quote sm">세미나 상세 일정은 상담 문의를 이용해주세요.</div>
+          ${lines([91,84,70])}
+        </div>
+      </div>
+    </div>`,
+    `<div class="sp sp-page">${head}
+      <div class="sp-h">부동산 생생 정보 <em>MARKET BRIEF</em></div>
+      <div class="duo">
+        <div class="duo-card"><img src="${IMG.i2}" alt=""><b>주택 시장 동향 브리핑</b>${lines([95,86,60])}</div>
+        <div class="duo-card"><img src="${IMG.i3}" alt=""><b>매매 계약 전 확인 사항</b>${lines([92,88,55])}</div>
+      </div>
+    </div>`,
+    `<div class="sp sp-page">${head}
+      <div class="sp-h">내집관리 <em>CHECKLIST</em></div>
+      <div class="check">
+        ${['냉방 필터 점검 및 청소','누수 여부 확인 (싱크대 · 화장실)','화재 경보기 배터리 교체','베란다 배수구 이물질 제거','창문 실리콘 곰팡이 제거'].map(t=>`<div class="ck"><span class="box"></span><span>${t}</span></div>`).join('')}
+        <img class="ck-img" src="${IMG.i4}" alt="">
+      </div>
+    </div>`,
+    `<div class="sp sp-back">
+      <div class="spc-top">THE SCHNEIDER TEAM</div>
+      <div class="spb-mid"><b>내집장만</b><span>VOL.${iss.vol} · ${iss.m}</span>
+        <div class="spb-contact">Realty One Group Capital<br>7925 Jones Branch Dr #4275, McLean, VA 22102<br>703-928-5990 · k@dwellwashington.com</div>
+      </div>
+      <div class="spb-note">미리보기 예시 페이지입니다</div>
+    </div>`
+  ];
+}
+function renderBook(){
+  spreads = buildSpreads(issues[cur]); N = spreads.length; page = 0; anim = false;
+  book.innerHTML = '';
+  spreads.forEach((h,i)=>{
+    const p = document.createElement('div');
+    p.className = 'pg';
+    p.innerHTML = `<div class="face front">${h}</div><div class="face back">${i>0 ? spreads[i-1] : spreads[0]}</div>`;
+    book.appendChild(p);
+  });
+  applyZ(); updateInd();
+}
+function applyZ(){
+  [...book.children].forEach((p,i)=>{
+    p.style.zIndex = (i < page) ? (i+2) : (N - i + page + 2);
+    p.classList.toggle('flipped', i < page);
+  });
+}
+function updateInd(){ $('#pgInd').textContent = `${page+1} / ${N}`; }
+function nextPage(){
+  if(anim || page >= N-1) return;
+  anim = true;
+  const el = book.children[page];
+  el.style.zIndex = 999; page++;
+  requestAnimationFrame(()=>el.classList.add('flipped'));
+  setTimeout(()=>{ applyZ(); anim = false; }, 740);
+  updateInd();
+}
+function prevPage(){
+  if(anim || page <= 0) return;
+  anim = true; page--;
+  const el = book.children[page];
+  el.style.zIndex = 999;
+  requestAnimationFrame(()=>el.classList.remove('flipped'));
+  setTimeout(()=>{ applyZ(); anim = false; }, 740);
+  updateInd();
+}
+$('#pgNext').addEventListener('click', nextPage);
+$('#pgPrev').addEventListener('click', prevPage);
+book.addEventListener('click', e=>{
+  const r = book.getBoundingClientRect();
+  (e.clientX > r.left + r.width/2) ? nextPage() : prevPage();
+});
+let tsx = null;
+book.addEventListener('touchstart', e=>{ tsx = e.touches[0].clientX; }, {passive:true});
+book.addEventListener('touchend', e=>{
+  if(tsx==null) return;
+  const dx = e.changedTouches[0].clientX - tsx;
+  if(dx < -40) nextPage(); else if(dx > 40) prevPage();
+  tsx = null;
+},{passive:true});
+
+function openBook(i){
+  cur = i; update(); renderBook();
+  $('#bookTitle').textContent = `내집장만 VOL.${issues[i].vol}`;
+  openModal('#modal-book');
+}
+$('#btnCurrent').addEventListener('click', ()=>openBook(cur));
+$('#btnArchive').addEventListener('click', ()=>{
+  const g = $('#archGrid'); g.innerHTML = '';
+  issues.forEach((iss,i)=>{
+    const item = document.createElement('div');
+    item.className = 'arch-item';
+    item.innerHTML = `<button class="mini-cover" style="--c:${iss.c}" aria-label="VOL.${iss.vol} 표지">
+        <span class="cv"><span class="cv-top">THE SCHNEIDER TEAM</span><span class="cv-vol">${iss.vol}</span><span class="cv-title">내집장만</span><span class="cv-sub">${iss.m}</span><span class="cv-band"><span>세미나</span><span>정보</span><span>관리</span></span></span>
+      </button><span class="arch-cap ${i===cur?'now':''}">${i===cur?'현재 호 · ':''}VOL.${iss.vol}</span>`;
+    item.querySelector('button').addEventListener('click', ()=>{ closeModal($('#modal-archive')); openBook(i); });
+    g.appendChild(item);
+  });
+  openModal('#modal-archive');
+});
+
+/* ================= NEWS MODALS ================= */
+const newsData = {
+  seminar:{ t:'부동산 세미나', items:[
+    ['2025 하반기 부동산 세미나 안내','2025.06.05'],
+    ['세미나 접수 및 장소 안내','2025.05.20'],
+    ['지난 세미나 발표 자료 모음','2025.04.18'],
+    ['세미나 Q&A 정리','2025.03.22']]},
+  info:{ t:'부동산 생생 정보', items:[
+    ['6월 주택 시장 동향 브리핑','2025.06.02'],
+    ['대출 금리 비교와 갈아타기 가이드','2025.05.27'],
+    ['내 아파트 시세 확인하는 법','2025.05.12'],
+    ['계약 전 등기부등본 체크포인트','2025.04.30']]},
+  manage:{ t:'내집관리', items:[
+    ['여름철 내집 점검 체크리스트','2025.05.28'],
+    ['에어컨 필터 셀프 청소법','2025.05.15'],
+    ['장마철 대비 누수 점검 요령','2025.04.25'],
+    ['겨울철 보일러 관리 팁','2025.01.10']]}
+};
+$$('.js-news').forEach(b=>b.addEventListener('click', ()=>{
+  const d = newsData[b.dataset.news];
+  $('#newsTitle').textContent = d.t;
+  $('#newsList').innerHTML = d.items.map(([t,dt])=>
+    `<li><span>${t}</span><span class="tag">예시</span><time>${dt}</time></li>`).join('');
+  openModal('#modal-news');
+}));
+
+/* ================= PROPERTIES ================= */
+const props = [
+  { img:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=75',
+    price:'$1,350,000', addr:'10010-10116 Chester Rd', city:'Chester, Virginia 23831',
+    tag:'매매', type:'리테일 단지 · 3개 동', size:'약 12,400 SF',
+    desc:'체스터 지역 주요 도로변에 위치한 리테일 단지입니다. 상세 정보와 현장 투어는 상담 문의를 통해 안내해 드립니다.' },
+  { img:'https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1000&q=75',
+    price:'$575,000', addr:'2761 Jefferson Davis Hwy #109', city:'Stafford, Virginia 22554',
+    tag:'매매', type:'단독 상가', size:'약 2,150 SF',
+    desc:'카페·소매업에 적합한 1층 전면 단독 상가입니다. 상세 조건은 상담 문의를 이용해주세요.' },
+  { img:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=75',
+    price:'$10.00 / SF', addr:'7602-7614 Baltimore Annapolis Blvd', city:'Glen Burnie, Maryland 21060',
+    tag:'임대', type:'플렉스 창고 · 사무', size:'약 8,000 SF',
+    desc:'창고와 사무 공간이 결합된 플렉스 건물입니다. 임대 조건은 협의 가능합니다.' }
+];
+const propsGrid = $('#propsGrid');
+props.forEach((p,i)=>{
+  const c = document.createElement('article');
+  c.className = 'prop reveal'; c.style.setProperty('--d', (i*0.08)+'s');
+  c.innerHTML = `<div class="prop-img"><img src="${p.img}" alt="${p.addr}" loading="lazy"><span class="prop-tag">${p.tag}</span></div>
+    <div class="prop-body">
+      <div class="prop-price">${p.price}</div>
+      <div class="prop-addr">${p.addr}</div>
+      <div class="prop-city">${p.city}</div>
+      <div class="prop-meta"><span>${p.type}</span><span>${p.size}</span></div>
+    </div>`;
+  c.addEventListener('click', ()=>openProp(i));
+  propsGrid.appendChild(c);
+});
+function openProp(i){
+  const p = props[i];
+  $('#ppImg').src = p.img; $('#ppImg').alt = p.addr;
+  $('#ppPrice').textContent = p.price;
+  $('#ppAddr').textContent = p.addr;
+  $('#ppCity').textContent = p.city;
+  $('#ppTag').textContent = p.tag;
+  $('#ppType').textContent = p.type;
+  $('#ppSize').textContent = p.size;
+  $('#ppDesc').textContent = p.desc;
+  openModal('#modal-prop');
+}
+$('#ppCta').addEventListener('click', ()=>{
+  closeModal($('#modal-prop'));
+  $('#f-subject').value = '상업용 매매 · 임대 문의';
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>$('#f-name').focus({preventScroll:true}), 750);
+  toast('상담 폼 제목이 ‘상업용 매매 · 임대 문의’로 설정되었습니다.');
+});
+const propsAll = [
+  ['7250 Wisconsin Ave, Bethesda, MD 20814','$4,200,000','오피스 빌딩 · 매매'],
+  ['10770 Columbia Pike, Silver Spring, MD 20901','$1,850,000','리테일 · 매매'],
+  ['5530 Lee Hwy, Falls Church, VA 22041','$8.50 / SF','플렉스 공간 · 임대'],
+  ['8150 Leesburg Pike, Vienna, VA 22182','$2,750,000','근린생활시설 · 매매']
+];
+$('#btnAllProps').addEventListener('click', ()=>{
+  $('#propsAllList').innerHTML = propsAll.map(([a,p,t])=>
+    `<li><span>${a}</span><span class="tag">예시</span><time>${p} · ${t}</time></li>`).join('');
+  openModal('#modal-props');
+});
+
+/* ================= AGENTS ================= */
+const agents = [
+  ['김민수','팀장 · Principal Broker','photo-1560250097-0b93528c311a'],
+  ['이서연','선임 에이전트','photo-1573496359142-b8d87734a5a2'],
+  ['박준호','상업용 전문 에이전트','photo-1472099645785-5658abf4ff4e'],
+  ['최유진','주거용 전문 에이전트','photo-1580489944761-15a19d654956'],
+  ['정현우','에이전트','photo-1507003211169-0a1dd7228f2d'],
+  
+];
+const ag = $('#agentsGrid');
+agents.forEach(([name,role,id],i)=>{
+  const el = document.createElement('div');
+  el.className = 'agent reveal'; el.style.setProperty('--d', (i%4*0.07)+'s');
+  el.innerHTML = `<div class="agent-ph"><span class="agent-init">${name[0]}</span>
+      <img src="https://images.unsplash.com/${id}?auto=format&fit=crop&crop=faces&w=500&h=540&q=75" alt="${name} 프로필" loading="lazy" onerror="this.style.display='none'"></div>
+    <h3>${name}</h3><div class="agent-role">${role}</div>
+    <div class="agent-links">
+      <a href="tel:703-928-5990" aria-label="${name}에게 전화"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a href="mailto:k@dwellwashington.com" aria-label="${name}에게 이메일"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    </div>`;
+  ag.appendChild(el);
+});
+
+/* ================= FORMS ================= */
+$('#consultForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  let ok = true;
+  const tests = [
+    ['f-name',  v=>v.trim().length>1, '이름을 입력해 주세요.'],
+    ['f-email', v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), '올바른 이메일 형식이 아닙니다.'],
+    ['f-phone', v=>v.replace(/[^0-9]/g,'').length>=9, '전화번호를 입력해 주세요.'],
+    ['f-msg',   v=>v.trim().length>4, '문의 내용을 입력해 주세요.']
+  ];
+  tests.forEach(([id,test,msg])=>{
+    const el = $('#'+id), f = el.closest('.field');
+    if(!test(el.value)){ f.classList.add('invalid'); f.querySelector('.err').textContent = msg; ok = false; }
+    else f.classList.remove('invalid');
+  });
+  const c = $('#f-consent');
+  $('#consentErr').style.display = c.checked ? 'none' : 'block';
+  if(!c.checked) ok = false;
+  if(!ok){ toast('입력 항목을 다시 확인해 주세요.'); return; }
+  $('#formOk').style.display = 'block';
+  e.target.reset();
+  toast('문의가 접수되었습니다. 빠르게 연락드리겠습니다.');
+  setTimeout(()=>{ $('#formOk').style.display = 'none'; }, 6000);
+});
+$$('#consultForm input, #consultForm textarea').forEach(el=>
+  el.addEventListener('input', ()=>el.closest('.field')?.classList.remove('invalid')));
+$('#f-consent').addEventListener('change', ()=>{ $('#consentErr').style.display = 'none'; });
+
+$('#newsForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const em = $('#newsEmail');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){ toast('올바른 이메일 주소를 입력해 주세요.'); em.focus(); return; }
+  toast('뉴스레터 구독이 완료되었습니다. 감사합니다!');
+  e.target.reset();
+});
+
+/* subject shortcut buttons */
+$$('.js-subject').forEach(a=>a.addEventListener('click', ()=>{
+  const s = $('#f-subject'); if([...s.options].some(o=>o.text===a.dataset.subject)) s.value = a.dataset.subject;
+}));
+
+/* demo links */
+$$('[data-demo]').forEach(a=>a.addEventListener('click', e=>{
+  e.preventDefault(); toast(`${a.dataset.demo} 페이지는 워드프레스에서 연결하세요. (데모)`);
+}));
+$$('[data-social]').forEach(a=>a.addEventListener('click', e=>{
+  e.preventDefault(); toast(`${a.dataset.social} 계정을 연결하세요. (데모)`);
+}));
+
+/* ================= SEARCH ================= */
+const searchIndex = [
+  {t:'내집장만 VOL.93 — 이번 호 표지', d:'발간 이슈', target:'#hero', act:()=>openBook(cur)},
+  {t:'지난 호 아카이브 (VOL.89 ~ 95)', d:'발간 이슈', target:'#hero', act:()=>$('#btnArchive').click()},
+  {t:'소식과 칼럼 — 부동산 세미나', d:'섹션', target:'#columns'},
+  {t:'소식과 칼럼 — 부동산 생생 정보', d:'섹션', target:'#columns'},
+  {t:'소식과 칼럼 — 내집관리', d:'섹션', target:'#columns'},
+  {t:'집을 사실 때 / 집을 파실 때', d:'가이드', target:'#panels'},
+  {t:'The Schneider Team 소개', d:'팀 소개', target:'#team'},
+  ...props.map((p,i)=>({t:`${p.addr}, ${p.city}`, d:`상업용 부동산 · ${p.price}`, target:'#properties', act:()=>openProp(i)})),
+  {t:'에이전트 소개', d:'섹션', target:'#agents'},
+  {t:'상담 문의 폼', d:'문의', target:'#contact'}
+];
+const ov = $('#searchOv');
+function renderSearch(q){
+  const list = q ? searchIndex.filter(x=>(x.t+' '+x.d).toLowerCase().includes(q.toLowerCase()))
+                 : searchIndex.slice(0,7);
+  $('#searchRes').innerHTML = list.length
+    ? list.map(x=>`<button class="s-res" data-i="${searchIndex.indexOf(x)}"><span>${x.t}</span><em>${x.d}</em></button>`).join('')
+    : `<div class="s-empty">검색 결과가 없습니다.</div>`;
+}
+function openSearch(){ ov.classList.add('open'); syncLock(); $('#searchInput').value=''; renderSearch(''); setTimeout(()=>$('#searchInput').focus(),90); }
+function closeSearch(){ ov.classList.remove('open'); syncLock(); }
+$('#searchBtn').addEventListener('click', openSearch);
+$('#searchClose').addEventListener('click', closeSearch);
+ov.addEventListener('click', e=>{ if(e.target===ov) closeSearch(); });
+$('#searchInput').addEventListener('input', e=>renderSearch(e.target.value.trim()));
+$('#searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ const f=$('#searchRes .s-res'); if(f) f.click(); }});
+$('#searchRes').addEventListener('click', e=>{
+  const b = e.target.closest('.s-res'); if(!b) return;
+  const item = searchIndex[+b.dataset.i];
+  closeSearch();
+  if(item.act) item.act();
+  else document.querySelector(item.target)?.scrollIntoView({behavior:'smooth'});
+});
+
+/* ================= MOBILE MENU ================= */
+function closeMenu(){ document.body.classList.remove('menu-open'); syncLock(); }
+$('#hamburger').addEventListener('click', ()=>{ document.body.classList.add('menu-open'); syncLock(); });
+$('#mnavClose').addEventListener('click', closeMenu);
+$('#scrim').addEventListener('click', closeMenu);
+$$('#mnav a[href^="#"]').forEach(a=>a.addEventListener('click', closeMenu));
+$$('#mnav .has-sub > .m-link').forEach(b=>b.addEventListener('click', e=>{
+  e.preventDefault(); b.parentElement.classList.toggle('open');
+}));
+/* touch: first tap opens dropdown on desktop nav */
+$$('.nav .has-sub > .nav-link').forEach(a=>a.addEventListener('click', e=>{
+  if(matchMedia('(hover:none)').matches && !a.parentElement.classList.contains('open')){
+    e.preventDefault(); a.parentElement.classList.add('open');
+  }
+}));
+
+/* ================= SCROLLSPY / HEADER / TOTOP ================= */
+const spyMap = {};
+$$('.nav .nav-link').forEach(a=>{ (spyMap[a.getAttribute('href')] ??= []).push(a); });
+const spy = new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(en.isIntersecting){
+      $$('.nav-link.active').forEach(x=>x.classList.remove('active'));
+      (spyMap['#'+en.target.id]||[]).forEach(a=>a.classList.add('active'));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+['hero','columns','panels','team','properties','agents','contact'].forEach(id=>{
+  const el = document.getElementById(id); if(el) spy.observe(el);
+});
+window.addEventListener('scroll', ()=>{
+  $('#header').classList.toggle('scrolled', scrollY>8);
+  $('#toTop').classList.toggle('show', scrollY>600);
+},{passive:true});
+$('#toTop').addEventListener('click', ()=>scrollTo({top:0, behavior:'smooth'}));
+
+/* ================= REVEAL & COUNTERS ================= */
+const ro = new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+}),{threshold:.12});
+$$('.reveal').forEach(el=>ro.observe(el));
+
+const co = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  co.unobserve(en.target);
+  const el = en.target, end = +el.dataset.n, t0 = performance.now(), dur = 1400;
+  (function f(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(end*e);
+    if(p<1) requestAnimationFrame(f);
+  })(t0);
+}),{threshold:.6});
+$$('.stat b').forEach(b=>co.observe(b));
+</script>
+</body>
+</html>
